@@ -21,3 +21,5 @@ target_include_directories(RenderTest PRIVATE $<TARGET_PROPERTY:Muuntaja,INCLUDE
 target_compile_definitions(RenderTest PRIVATE $<TARGET_PROPERTY:Muuntaja,COMPILE_DEFINITIONS>)
 target_link_libraries(RenderTest PRIVATE Muuntaja)
 add_test(NAME render COMMAND RenderTest)
+add_executable(EngineTest tests/Engine.cpp)
+add_test(NAME engine COMMAND EngineTest)

@@ -19,8 +19,9 @@ int main(){
     midi.addEvent(MidiMessage::noteOff(1,60),0);
     for(int i=0;i<400;++i)p->processBlock(out,midi);
     if(out.getMagnitude(0,512)>1.e-5f)return 3;
-    std::unique_ptr<AudioProcessorEditor> panel(p->createEditor());
+    std::unique_ptr<AudioProcessorEditor> panel(p->createEditorIfNeeded());
     auto img=panel->createComponentSnapshot(panel->getLocalBounds());
+    p->editorBeingDeleted(panel.get());
     FileOutputStream file(File::getCurrentWorkingDirectory().getChildFile("Muuntaja.png"));
     if(!file.openedOk())return 4;
     file.setPosition(0);file.truncate();
