@@ -19,6 +19,7 @@ int main(){
     midi.addEvent(MidiMessage::noteOff(1,60),0);
     for(int i=0;i<400;++i)p->processBlock(out,midi);
     if(out.getMagnitude(0,512)>1.e-5f)return 3;
+    a->setValueNotifyingHost(0);
     std::unique_ptr<AudioProcessorEditor> panel(p->createEditorIfNeeded());
     auto img=panel->createComponentSnapshot(panel->getLocalBounds());
     p->editorBeingDeleted(panel.get());

@@ -59,7 +59,7 @@ public:
             link[i]=std::make_unique<State::SliderAttachment>(s.state,c.id,d);
             d.setDoubleClickReturnValue(true,c.initial);
         }
-        menu.addItemList({"Perusääni","Hehku","Iltavirta","Täysi kuorma","Jälki"},1);
+        menu.addItemList({String::fromUTF8("Perusääni"),"Hehku","Iltavirta",String::fromUTF8("Täysi kuorma"),String::fromUTF8("Jälki")},1);
         menu.setTextWhenNothingSelected("Oma asetus");
         menu.setColour(ComboBox::backgroundColourId,ink);
         menu.onChange=[this]{
@@ -89,7 +89,7 @@ public:
         }
         g.setFont(FontOptions(35,Font::bold));g.drawText("MUUNTAJA",41,32,250,42,Justification::centredLeft);
         g.setFont(14.f);g.drawText("M  08    /    HURINASOITIN",44,75,240,20,Justification::centredLeft);
-        g.drawText("ÄÄNENSÄVY",314,28,170,20,Justification::centredLeft);
+        g.drawText(String::fromUTF8("ÄÄNENSÄVY"),314,28,170,20,Justification::centredLeft);
         g.drawText("VIRTA",506,79,68,18,Justification::centred);
         g.fillEllipse(523,40,34,34);
         g.setGradientFill(ColourGradient(ivory,536,52,Colour(0xffd66c13),552,67,true));
@@ -105,7 +105,7 @@ public:
             needle(-.89f+1.78f*i/24,101,i%4?96:91,1.4f);
         }
         g.setColour(ink);g.setFont(12.f);g.drawText("KUORMA",655,61,82,16,Justification::centred);
-        g.setColour(Colour(0xffaa381b));needle(-.89f+1.78f*level,98,43,2);
+        g.setColour(Colour(0xffaa381b));const float angle=-.89f+1.78f*level;needle(angle,98,43.f/std::cos(angle),2);
         g.setColour(ink);for(int y:{116,296,435})g.drawHorizontalLine(y,28,812);
         g.setFont(FontOptions(16,Font::bold));
         for(int i=0;i<9;++i)

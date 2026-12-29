@@ -1,4 +1,4 @@
-# Muuntaja 0.1.0
+# Muuntaja 0.1.1
 
 Kahdeksanääninen hurinasoitin soinnuille ja hitaille kuvioille. Pohjana on Newstuffin Voimalasta irrotettu muuntajan hurina ja Iltavirta-kokeilun viisi säädintä. Valokaari, releet ja Geiger jäivät Voimalaan. Muuntaja toimii itsenäisesti ja VST3-instrumenttina.
 
