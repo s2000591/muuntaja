@@ -1,0 +1,28 @@
+name: Windows
+on:
+  push:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release --parallel 4
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - shell: bash
+        run: |
+          mkdir dist
+          cp -r build/Muuntaja_artefacts/Release/VST3/Muuntaja.vst3 dist/
+          cp build/Muuntaja_artefacts/Release/Standalone/Muuntaja.exe dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Muuntaja-Windows
+          path: dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Panel
+          path: build/Muuntaja.png
