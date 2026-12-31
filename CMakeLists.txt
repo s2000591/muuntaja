@@ -8,7 +8,7 @@ include(FetchContent)
 FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
     GIT_TAG 8.0.17-security GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
-juce_add_plugin(Muuntaja COMPANY_NAME "s2000591" BUNDLE_ID fi.s2000591.muuntaja
+juce_add_plugin(Muuntaja COMPANY_NAME "Attic Workshop" BUNDLE_ID fi.s2000591.muuntaja
     PLUGIN_MANUFACTURER_CODE S2k5 PLUGIN_CODE Mntj
     IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE FORMATS Standalone VST3 PRODUCT_NAME "Muuntaja")
 target_sources(Muuntaja PRIVATE Source/Plugin.cpp)
